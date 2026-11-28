@@ -4,8 +4,6 @@
 
 RAWALAKING is the home of a family's rice fields in Yakkaduwa, Sri Lanka, and the people who keep them going. This repository holds the website that tells that story: the land, the work, and the rice that's coming next.
 
-🌐 **Live site:** https://YOUR-USERNAME.github.io/rawalaking-site/
-
 ---
 
 ## The story
