@@ -6,6 +6,8 @@
 
 <p align="center"><strong>Rice and land, kept by one family.</strong></p>
 
+<p align="center"><a href="https://rawalaking.com.lk/"><strong>Visit the live website →</strong></a></p>
+
 <p align="center">
   A family rice-growing story from Yakkaduwa, Sri Lanka — told through the land, the work, and the rice to come.
 </p>
@@ -86,3 +88,4 @@ Add gallery photos to `assets/gallery/` using the filenames referenced by the ga
 ---
 
 © 2026 RAWALAKING. All rights reserved.
+
