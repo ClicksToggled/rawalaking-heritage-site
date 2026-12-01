@@ -1,42 +1,56 @@
-# RAWALAKING
+<p align="center">
+  <img src="icon.png" alt="RAWALAKING emblem" width="112" height="112">
+</p>
 
-**Rice and land, kept by one family.**
+<h1 align="center">RAWALAKING</h1>
 
-RAWALAKING is the home of a family's rice fields in Yakkaduwa, Sri Lanka, and the people who keep them going. This repository holds the website that tells that story: the land, the work, and the rice that's coming next.
+<p align="center"><strong>Rice and land, kept by one family.</strong></p>
+
+<p align="center">
+  A family rice-growing story from Yakkaduwa, Sri Lanka — told through the land, the work, and the rice to come.
+</p>
+
+<p align="center">
+  <img alt="HTML5" src="https://img.shields.io/badge/HTML5-static%20site-E76F3C?logo=html5&logoColor=white">
+  <img alt="CSS3" src="https://img.shields.io/badge/CSS3-responsive%20design-3977B8?logo=css3&logoColor=white">
+  <img alt="JavaScript" src="https://img.shields.io/badge/JavaScript-vanilla-F0C94A?logo=javascript&logoColor=222222">
+  <img alt="Dependencies" src="https://img.shields.io/badge/dependencies-none-3F684B">
+</p>
 
 ---
 
-## The story
+## Overview
 
-The site opens on a single question: how does a family keep the same fields working for generations? The answer is in the pages.
+RAWALAKING is a small family rice-growing business in Yakkaduwa. This website introduces the family’s history, the paddy land and the work behind each season, with a preview of the first planned product: Basmati rice.
 
-- **Our story** traces the first farms, the knowledge passed down by hand, and the slow move from feeding neighbours to selling rice one bag at a time.
-- **The land** shows the paddy field beside the canal, recently taken on, and the work that goes into it: keeping the water right, watching the young plants, and waiting on the season.
-- **Coming soon** introduces the first product, Basmati 1kg, and invites visitors to leave an email for news when it launches.
+The design keeps the story close to its source: real field photography, a palette drawn from the land and the RAWALAKING emblem. The site is built as a single, self-contained HTML page with no framework or build step.
 
-The tone is plain and personal. Nothing is dressed up, and the photographs are of real fields, real water and real work.
+## Highlights
 
-## What's on the page
+- Story sections about the family, its fields and its next product
+- Responsive layouts for phones, tablets and desktop screens
+- Full-screen photo gallery with touch gestures and keyboard navigation
+- Reduced-motion support for visitors who request it in their device settings
+- Mobile navigation, reading progress indicator and back-to-top control
+- Embedded browser favicon and a project icon in `icon.png`
 
-- A full-screen hero and layered story sections, each with its own photograph
-- A photo wall of 24 field photographs. Tap or click any picture to open it, swipe or use the arrow keys to move between them, and close it with Esc.
-- A product preview with an email sign-up
-- A smooth, floating scroll and gliding navigation, which pause if your device has reduced motion turned on
-- A menu on phones, a progress line in the header, and a back-to-top button
-- Designed for laptops, tablets and phones
+## Technology
 
-## Built with
+| Layer | Implementation |
+| --- | --- |
+| Markup | HTML5 |
+| Styling | CSS |
+| Interactions | Vanilla JavaScript |
+| Build | None |
+| Runtime dependencies | None |
 
-Plain HTML, CSS and a little JavaScript, in a single file (`index.html`). No frameworks, no build step, no tracking.
+## Project structure
 
-The palette is deep field green, warm cream, gold and clay, taken from the fields and the logo.
-
-## Project files
-
-```
-rawalaking-site/
-├── index.html            the whole site
-├── README.md             this file
+```text
+Website/
+├── index.html             Complete website
+├── README.md              Project documentation
+├── icon.png               RAWALAKING project icon
 └── assets/
     ├── hero-rawalaking-place.jpg
     ├── fullscreen-green-field.jpg
@@ -46,28 +60,29 @@ rawalaking-site/
     ├── field-green-sprayer.jpg
     ├── field-dawn-yellow.jpg
     ├── rawalaking-logo.png
-    └── gallery/          the photo wall (gallery-01.jpg to gallery-20.jpg)
+    └── gallery/            Gallery image files
 ```
 
-## Adding photos to the gallery
+The HTML includes its favicon as embedded image data, so the page icon does not depend on a separate network request.
 
-Put photos in `assets/gallery/` with these exact names, in lowercase, ending in `.jpg`:
+## Run locally
 
-`gallery-01.jpg` to `gallery-08.jpg`, `gallery-10.jpg` to `gallery-20.jpg`
+Open `index.html` in a modern browser. The site itself runs without a server or build process. Gallery tiles expect their corresponding image files under `assets/gallery/`.
 
-Each tile in `index.html` is matched to one of these names. Until a photo is added, its tile shows an empty frame.
+## Gallery images
 
-## Running it on your own computer
+Add gallery photos to `assets/gallery/` using the filenames referenced by the gallery in `index.html` (`gallery-01.jpg` through `gallery-08.jpg`, then `gallery-10.jpg` through `gallery-20.jpg`). The current markup intentionally skips `gallery-09.jpg`. Keep the names and `.jpg` extension unchanged, or update the matching image references in `index.html`.
 
-Double-click `index.html`. Everything works offline, except the photo wall needs the photos to be in place.
+## Launch notes
 
-## Still to do
-
-- The email sign-up doesn't store addresses yet. It needs connecting to a mailing service before launch.
-- The "Est." date and the "1900s" references are being reviewed against the family's own records.
+- The email form currently validates an address in the browser and displays an on-page confirmation. It does not save or send subscriptions; connect a mailing-list service before collecting sign-ups.
+- Confirm the historical “Est.” date and “1900s” references with family records before launch.
+- Update the deployment link here once the site has a public URL.
 
 ## Contact
 
-RAWALAKING · Yakkaduwa · [rawalaking@gmail.com](mailto:rawalaking@gmail.com)
+**RAWALAKING** · Yakkaduwa, Sri Lanka · [rawalaking@gmail.com](mailto:rawalaking@gmail.com)
+
+---
 
 © 2026 RAWALAKING. All rights reserved.
