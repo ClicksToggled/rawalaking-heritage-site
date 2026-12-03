@@ -983,25 +983,26 @@
           t, y,
           lag: (x / m.width) * vh * (narrow ? 0.06 : 0.12),
           dx: (mid - x) * 0.75,
-          r: (((i * 37) % 11) - 5) * 2.4 + (i % 2 ? 6 : -6),
+          r: (((i * 37) % 11) - 5) * 3 + (i % 2 ? 8 : -8),
           fw: narrow ? 6 : 9
         };
       });
       update();
     }
     const clamp = (v, a, b) => v < a ? a : v > b ? b : v;
-    const out = (k) => 1 - Math.pow(1 - k, 3);
+    const settle = (k) => k * k * (3 - 2 * k);
     function update() {
       queued = false;
       const sy = scrollY;
       for (const it of items) {
         const top = it.y - sy;
-        const k = clamp((vh * 1.02 + it.lag - top) / (vh * 0.46), 0, 1);
-        const rest = 1 - out(k);
+        // Starts as the photo enters the bottom of the screen, lands about a third of the way down
+        const k = clamp((vh * 1.0 + it.lag - top) / (vh * 0.7), 0, 1);
+        const rest = 1 - settle(k);
         const frame = 1 - clamp((k - 0.72) / 0.28, 0, 1);
         const st = it.t.style;
         st.setProperty('--tx', (it.dx * rest).toFixed(1) + 'px');
-        st.setProperty('--ty', (vh * 0.55 * rest).toFixed(1) + 'px');
+        st.setProperty('--ty', (vh * 0.5 * rest).toFixed(1) + 'px');
         st.setProperty('--r', (it.r * rest).toFixed(2) + 'deg');
         st.setProperty('--s', (1 + 0.08 * rest).toFixed(3));
         st.setProperty('--fw', (it.fw * frame).toFixed(2) + 'px');
