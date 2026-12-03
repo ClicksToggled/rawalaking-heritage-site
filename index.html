@@ -406,6 +406,14 @@
   .tile { transition: opacity .4s ease, box-shadow .4s ease, transform .3s var(--ease); }
   .tile:active { transform: scale(.975); }
 
+  /* Photo wall: prints are dealt into the wall as it scrolls in (set up by script; off for reduced motion) */
+  .gallery-section:has(.mosaic.deal) { overflow-x: clip; }
+  .mosaic.deal .tile { opacity: 1; animation: none; translate: var(--tx, 0) var(--ty, 0); rotate: var(--r, 0deg); scale: var(--s, 1); }
+  .mosaic.deal .tile.flying {
+    z-index: 2; transition: none; pointer-events: none;
+    box-shadow: 0 0 0 var(--fw, 0px) #F5EFE1, 0 var(--sy, 0px) calc(var(--sy, 0px) * 2) rgba(20, 40, 32, var(--sa, 0));
+  }
+
   /* Photo viewer: the photo grows out of its tile and returns to it */
   .lightbox[open] { animation: none; }
   .lightbox::backdrop { animation: fade-in .4s ease; transition: opacity .35s ease; }
@@ -953,6 +961,61 @@
     e.target.reset();
   });
 })();
+
+  // Photo wall: each photo is dealt in as a cream-bordered print and lands in its place
+  (function () {
+    const mosaic = document.querySelector('.mosaic');
+    if (!mosaic || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const tiles = Array.from(mosaic.querySelectorAll('.tile'));
+    mosaic.classList.add('deal');
+    let items = [], vh = innerHeight, queued = false;
+    function measure() {
+      vh = innerHeight;
+      // Read resting positions with the dealing transforms switched off
+      mosaic.classList.remove('deal');
+      const m = mosaic.getBoundingClientRect();
+      const rects = tiles.map((t) => t.getBoundingClientRect());
+      mosaic.classList.add('deal');
+      const mid = m.width / 2, narrow = m.width < 640;
+      items = tiles.map((t, i) => {
+        const x = rects[i].left - m.left + rects[i].width / 2, y = rects[i].top + scrollY;
+        return {
+          t, y,
+          lag: (x / m.width) * vh * (narrow ? 0.06 : 0.12),
+          dx: (mid - x) * 0.75,
+          r: (((i * 37) % 11) - 5) * 2.4 + (i % 2 ? 6 : -6),
+          fw: narrow ? 6 : 9
+        };
+      });
+      update();
+    }
+    const clamp = (v, a, b) => v < a ? a : v > b ? b : v;
+    const out = (k) => 1 - Math.pow(1 - k, 3);
+    function update() {
+      queued = false;
+      const sy = scrollY;
+      for (const it of items) {
+        const top = it.y - sy;
+        const k = clamp((vh * 1.02 + it.lag - top) / (vh * 0.46), 0, 1);
+        const rest = 1 - out(k);
+        const frame = 1 - clamp((k - 0.72) / 0.28, 0, 1);
+        const st = it.t.style;
+        st.setProperty('--tx', (it.dx * rest).toFixed(1) + 'px');
+        st.setProperty('--ty', (vh * 0.55 * rest).toFixed(1) + 'px');
+        st.setProperty('--r', (it.r * rest).toFixed(2) + 'deg');
+        st.setProperty('--s', (1 + 0.08 * rest).toFixed(3));
+        st.setProperty('--fw', (it.fw * frame).toFixed(2) + 'px');
+        st.setProperty('--sy', (16 * frame).toFixed(1) + 'px');
+        st.setProperty('--sa', (0.35 * frame).toFixed(3));
+        it.t.classList.toggle('flying', k < 1);
+      }
+    }
+    const queue = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
+    addEventListener('scroll', queue, { passive: true });
+    addEventListener('resize', measure);
+    addEventListener('load', measure);
+    measure();
+  })();
 </script>
 
 </body>
