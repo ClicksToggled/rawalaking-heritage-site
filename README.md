@@ -50,7 +50,9 @@ The design keeps the story close to its source: real field photography, a palett
 
 ```text
 Website/
-├── index.html             Complete website
+├── index.html             Page content
+├── styles.css             Styles
+├── main.js                Gallery, menu and scroll effects
 ├── README.md              Project documentation
 ├── icon.png               RAWALAKING project icon
 └── assets/
