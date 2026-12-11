@@ -287,13 +287,6 @@
     background: var(--rdf-paper); color: var(--rdf-ink);
   }
   .rdf-frame { position: relative; display: grid; grid-template-rows: auto auto minmax(240px, 1fr); width: 100%; }
-  .rdf-frame::before, .rdf-frame::after {
-    content: ""; position: absolute; top: 0; bottom: 0; width: 1px; z-index: 3; pointer-events: none;
-    background: var(--rdf-line); transform: scaleY(0); transform-origin: 50% 0; transition: transform 1.4s cubic-bezier(.2,.7,.1,1);
-  }
-  .rdf-frame::before { left: calc(var(--rdf-pad) - 28px); }
-  .rdf-frame::after { right: calc(var(--rdf-pad) - 28px); transition-delay: .08s; }
-  .rdf-js.rdf-in .rdf-frame::before, .rdf-js.rdf-in .rdf-frame::after, .rdf-root:not(.rdf-js) .rdf-frame::before, .rdf-root:not(.rdf-js) .rdf-frame::after { transform: scaleY(1); }
   .rdf-js .rdf-r {
     opacity: 0; transform: translateY(12px); filter: blur(5px);
     transition: opacity .9s cubic-bezier(.2,.7,.1,1), transform 1s cubic-bezier(.2,.7,.1,1), filter .9s ease;
@@ -333,7 +326,7 @@
     .rdf-scene { margin-top: -40px; }
   }
   @media (prefers-reduced-motion: reduce) {
-    .rdf-js .rdf-r, .rdf-frame::before, .rdf-frame::after, .rdf-link, .rdf-link::before { transition: none; }
+    .rdf-js .rdf-r, .rdf-link, .rdf-link::before { transition: none; }
     .rdf-js .rdf-r { filter: none; }
   }
 
